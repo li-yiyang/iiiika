@@ -47,7 +47,7 @@
 
 ;;; Server
 
-(defun serve (&optional (path *iiiika-web-path*) (port 4000))
+(defun serve (&key (path *iiiika-web-path*) (port 4000))
   "Create a IIIIKA server at PATH of PORT.
 
 Parameters:
