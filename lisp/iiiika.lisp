@@ -1,13 +1,13 @@
-;;; core.lisp --- Core replacement rules for IIIIka
+;;;; iiiika.lisp ---- IIIIka rules engine
 
-;; File:        core.lisp
-;; Description: Core replacement rules for IIIIka
+;; File:        character-sets.lisp
+;; Description: Character sets in Nintendo Switch input methods
 ;; Author:      凉凉
 ;; Maintainer:  凉凉
 ;; Copyright (c) 2025, 凉凉, all rights reserved
-;; Created: 2025-02-13 14:36
-;; Version: 0.0.0
-;; Last-Updated: 2025-02-16 11:30
+;; Created: 2026-11-27 15:42
+;; Version: 0.0.1
+;; Last-Updated: 2026-11-27 15:42
 ;;           By: 凉凉
 ;; URL:
 ;; Keywords:
@@ -30,7 +30,175 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this package. If not, see <https://www.gnu.org/licenses/>.
 
+(defpackage :iiiika
+  (:use :cl)
+  (:export
+   #:defcharacters
+   #:defrule
+   #:ikasu-char
+   #:ikasu))
+
 (in-package :iiiika)
+
+
+;;;; Utils
+
+(defun make-keyword (elem)
+  "Make keyword (copied from alexandria:make-keyword). "
+  (the keyword (intern (string elem) :keyword)))
+
+(defun param-case (str)
+  "Make string like `param-case'. (like `str:param-case'). "
+  (declare (string str))
+  (the string
+       (map 'string
+            (lambda (char)
+              (if (char= char #\_) #\- char))
+            (string-upcase str))))
+
+
+;;;; Characters
+
+(declaim (type hash-table *character-sets*))
+(defparameter *character-sets*
+  (make-hash-table)
+  "An hashtable for all characters sets.
+
+Key: name of character set
+Val: a plist of (:fwd forward-hash-table :bwd backward-hash-table)
+")
+
+(defun make-character-set (character-alist &optional char-set)
+  "Create a character set CHAR-SET.
+Return a plist of (:fwd FWD-SET-HASH-TABLE :bwd BWD-SET-HASH-TABLE).
+
+Parameters:
++ CHARACTER-ALIST: an assoc list with elements like
+
+      (:name . char)
+
+  for example:
+
+      (:question-mark . #\?)
+
++ CHAR-SET:
+  + nil
+  + a plist of (:fwd forward-hash-table :bwd backward-hash-table)
+"
+  (declare (type list character-alist char-set))
+  (loop :with fwd-set := (or (getf char-set :fwd) (make-hash-table))
+        :with bwd-set := (or (getf char-set :bwd) (make-hash-table))
+        :for (name . char) :in character-alist
+        :do (setf (gethash name fwd-set) char
+                  (gethash char bwd-set) name)
+        :finally (return (list :fwd fwd-set :bwd bwd-set))))
+
+(defmacro defcharacters (name &body characters)
+  "Defines a character set with `name' and `characters'.
+
+Syntax:
+
+    (defcharacters NAME
+      [(NAME . SINGLE-CHAR)
+      |A-STRING-OF-CHARACTER
+      |(PREFIX START END)]*)
+
+Parameters:
++ NAME: keyword of character set name
++ CHARACTERS: each element should be like
+  + single-char
+
+        (:name . single-char) ;; the single character
+
+  + string
+
+        (:name . string)  ;; each character (not string)
+                          ;; will be converted into CHAR-NAME keyword
+                          ;; as the character
+
+  + range
+
+        (:prefix start end) ;; each character (from start to end)
+                            ;; will be converted into PREFIX-CHAR keyword
+
+For example:
+
+    \"?!@\"             ;; => #\? #\! #\@
+    (:english :lower-x) ;; => #\x
+    (:english :upper-y) ;; => #\Y
+"
+  (flet ((char->cons (char &optional prefix)
+           (declare (character char))
+           (cons (make-keyword
+                  (string-upcase
+                   (if prefix
+                       ;; JSCL has limited `format' support
+                       (format NIL "~A-~C" prefix char)
+                       (param-case (char-name char)))))
+                 char)))
+    (let ((alist ()))
+      ;; expand characters to character-alist
+      (loop :for def :in characters
+            :do (cond ((characterp def)        ;; single-char
+                       (push (char->cons def) alist))
+                      ((stringp def)
+                       (map NIL (lambda (char)
+                                  (unless (char= char #\Space)
+                                    (push (char->cons char) alist)))
+                            def))
+                      ((consp (cdr def)) ;; list
+                       (destructuring-bind (prefix start end) def
+                         (loop for code from (char-code start) upto (char-code end)
+                               do (push (char->cons (code-char code) prefix) alist))))
+                      ((consp def)       ;; cons
+                       (push def alist))
+                      (T
+                       (error (format NIL "Unsupported character definition of `~A'" def)))))
+      `(progn
+         (setf (gethash ',name *character-sets*)
+               (make-character-set ',alist (gethash ',name *character-sets* NIL)))
+         ',name))))
+
+;; TODO: fuzzy search
+(defun find-character (search)
+  "Find characters in `*character-sets*'.
+Return values are search-result, (character-setname character-name);
+or `NIL' if could not found.
+
+Parameter:
++ SEARCH:
+  + explicitly: (:character-set-name :character-name)
+  + explicitly but no character-name: (:character-set-name char)
+  + ambigiously: char or character-name
+
+Note this will only find the EXACTLY the character.
+"
+  (cond ((null search)
+         NIL)
+        ((listp search)
+         (destructuring-bind (set-name char) search
+           (let ((set (gethash set-name *character-sets*)))
+             (when set
+               (if (characterp char)
+                   (let ((name (gethash char (getf set :bwd))))
+                     (when name (values name (list set-name name))))
+                   (let ((chr  (gethash char (getf set :fwd))))
+                     (when chr  (values chr  (list set-name char)))))))))
+        ((characterp search)
+         (block search
+           (maphash (lambda (name sets)
+                      (let ((got (gethash search (getf sets :bwd))))
+                        (when got (return-from search (values got (list name got))))))
+                    *character-sets*)))
+        (T
+         (block search
+           (maphash (lambda (name sets)
+                      (let ((got (gethash search (getf sets :fwd))))
+                        (when got (return-from search (values got (list name search))))))
+                    *character-sets*)))))
+
+
+;;;; Core
 
 (define-condition iiiika-error (error)
   ((elem :initarg :elem)
@@ -40,13 +208,16 @@
 
 (define-condition invalid-rule (iiiika-error) ())
 
+(declaim (type boolean *strictp*))
 (defparameter *strictp* T)
 
+(declaim (type (or character string) *default-fallback-character*))
 (defparameter *default-fallback-character*
   "ロ"
   "Default fallback character when `ikasu-char' failed
 to find rule for the input character. ")
 
+(declaim (type hash-table *rule-table*))
 (defparameter *rule-table*
   (make-hash-table)
   "A simplified mapping rule table.
@@ -78,7 +249,7 @@ Return an ikasu string. "
         (labels ((evaluate (char)
                    (etypecase char
                      ((or character keyword)
-                      (or (mapcar #'evaluate (gethash+ char *rule-table*))
+                      (or (mapcar #'evaluate (gethash char *rule-table*))
                           (when (and (characterp     char)
                                      (find-character char))
                             (write-char char stream))
@@ -137,7 +308,7 @@ Arguments:
       (if strict
           (error 'invalid-rule :elem from :msg :locked-from)
           (warn  'invalid-rule :elem from :msg :locked-from))
-      (setf (gethash+ from *rule-table*) to))
+      (setf (gethash from *rule-table*) to))
   from)
 
 (defmacro defrule (from &rest to)
@@ -219,4 +390,4 @@ See `defrule' for each `from' and `to' syntax. "
      ,@(loop for (from . to) in bindings
              collect `(defrule ,from ,@to))))
 
-;;; core.lisp ends here
+;;;; iiiika.lisp ends here

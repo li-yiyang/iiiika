@@ -5,16 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180x180.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+
     <link rel="stylesheet" href="css/style.css">
 
-    <script type="text/javascript" charset="utf-8" src="js/jscl.js"></script>
+    <!-- WECL environment setup -->
+    <!-- ref: https://turtleware.eu/posts/Using-Common-Lisp-from-inside-the-Browser.html -->
+    <script type="text/javascript" charset="utf-8" src="js/boot.js"></script>
+    <script type="text/javascript" charset="utf-8" src="js/wecl.js"></script>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-base.js"></script>
+    <!-- IIIIka Core -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/iiiika.lisp"></script>
+    <script type="text/common-lisp" charset="utf-8" src="lisp/character-sets.lisp"></script>
+    <script type="text/common-lisp" charset="utf-8" src="lisp/base.lisp"></script>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-web.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/byname-cn-zh.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/translation-cn-zh.js"></script>
+    <!-- IIIIka UI -->
+    <!-- <script type="text/common-lisp" charset="utf-8" src="lisp/ui.lisp"></script> -->
+
+    <!-- Translations -->
+    <!-- todo: load the lang depends on the user's language defaults -->
+    <script type="text/common-lisp" charset="utf-8" src="local/byname-cn-zh.lisp"></script>
+    <script type="text/common-lisp" charset="utf-8" src="local/translation-cn-zh.lisp"></script>
     <title>IIIIka</title>
   </head>
   <body>
@@ -122,6 +132,6 @@
       </div>
     </div>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-main.js"></script>
+    <!-- <script type="text/javascript" charset="utf-8" src="js/iiiika-main.js"></script> -->
   </body>
 </html>
