@@ -38,16 +38,16 @@
 
 (in-package :cl-user)
 
-(ql:quickload '(:hunchentoot :func2exec))
+(ql:quickload '(:hunchentoot))
 
 ;;; Configurable variables
 
-(defvar *iiiika-web-path* #P"../"
+(defvar *iiiika-web-path* (uiop:getcwd)
   "Path to IIIIka sources. ")
 
 ;;; Server
 
-(defun serve (&optional (path *iiiika-web-path*) (port 4000))
+(defun serve (&key (path *iiiika-web-path*) (port 4000))
   "Create a IIIIKA server at PATH of PORT.
 
 Parameters:
@@ -69,9 +69,7 @@ Examples:
     (hunchentoot:start server)
     (sleep 100)))
 
-(func2exec:f2e 'serve
-               :executable "serve"
-               :parse-hint '((:path . :plain)
-                             (:port . :read)))
+(eval-when (:load-toplevel)
+  (serve))
 
 ;;; site-server.lisp ends here

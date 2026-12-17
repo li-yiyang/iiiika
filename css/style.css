@@ -41,6 +41,18 @@ html, body {
     /* shadow */
     box-shadow: rgba(0, 0, 0, 0.2) 5px 5px 2.5px;
     transition: 0.2s;
+
+    /* Banner is above copies, below footer/mask/popup. */
+    z-index: 1000000;
+}
+
+/* Copies are fully frozen snapshots with inline styles; this class only
+   controls stacking and pointer behavior, never sizes/typography. */
+.banner-copy {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
 }
 
 #banner:active {
@@ -137,6 +149,7 @@ html, body {
     padding: 10px 0;
     box-shadow: rgba(0, 0, 0, 0.08) 0px -1.2px 8.4px;
     font-family: "Splatoon2", "DFPZongYiW7-GB", monospace;
+    z-index: 1500000;
 }
 
 #copyright {
@@ -163,6 +176,7 @@ html, body {
     top:  0;
     width: 100%;
     height: 100%;
+    z-index: 2000000;
 
     background-image:
         radial-gradient(
@@ -183,6 +197,7 @@ html, body {
     left: 50%;
     top:  50%;
     transform: translate(-50%, -50%);
+    z-index: 2000001;
 
     max-width:  min(80vw, 800px);
     max-height: 80vh;

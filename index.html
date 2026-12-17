@@ -5,16 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="apple-touch-icon" sizes="180x180" href="img/favicon-180x180.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+
     <link rel="stylesheet" href="css/style.css">
 
-    <script type="text/javascript" charset="utf-8" src="js/jscl.js"></script>
+    <!-- WECL environment setup -->
+    <!-- ref: https://turtleware.eu/posts/Using-Common-Lisp-from-inside-the-Browser.html -->
+    <script type="text/javascript" charset="utf-8" src="js/boot.js"></script>
+    <script type="text/javascript" charset="utf-8" src="js/wecl.js"></script>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-base.js"></script>
+    <!-- IIIIka Core (precompiled bytecode fasl) -->
+    <script type="text/common-lisp" charset="utf-8">(load "/iiiika.fasc")(load "/character-sets.fasc")(load "/base.fasc")</script>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-web.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/byname-cn-zh.js"></script>
-    <script type="text/javascript" charset="utf-8" src="js/translation-cn-zh.js"></script>
+    <!-- IIIIka UI / WECL js-layer -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/ui.lisp"></script>
+
+    <!-- Config / Translations / Bynames (precompiled bytecode fasl) -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/load-web-fasl.lisp"></script>
+
+    <!-- IIIIka UI logic -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/ui-widgets.lisp"></script>
     <title>IIIIka</title>
   </head>
   <body>
@@ -31,7 +40,7 @@
           <img id="badge-2" class="clickable" src="img/badge/Badge_Fest10xBattle_Join_Lv01.png">
           <img id="badge-3" class="clickable" src="img/badge/Badge_Fest10xBattle_Join_Lv02.png">
         </div>
-        <div id="name" class="clickable">CLICK ME</div>
+        <div id="name" class="clickable">...LOADING...</div>
       </div>
     </div>
     <div id="footer">
@@ -122,6 +131,10 @@
       </div>
     </div>
 
-    <script type="text/javascript" charset="utf-8" src="js/iiiika-main.js"></script>
+    <!-- Hidden input used for rule import -->
+    <input id="rules-import-input" type="file"
+           accept=".lisp,.txt,text/plain" style="display:none">
+
+    <!-- <script type="text/javascript" charset="utf-8" src="js/iiiika-main.js"></script> -->
   </body>
 </html>
