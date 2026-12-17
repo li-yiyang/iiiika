@@ -47,31 +47,27 @@ helps are needed.
 
 ** More Low-level  修改底层
 Please refer to [[How it works 工作原理][How it works]] for principle.
-The core logic is under two part:
-
-逻辑思路请参考 [[How it works 工作原理][工作原理]] 一节.
-核心逻辑在以下两个部分中:
-
-+ =lisp/characters.lisp=
-+ =lisp/core.lisp=
 
 Note: you may found some useful scripts (under =scripts=)
 while patching with IIIIka.
 
 注: 你可以在 =scripts= 下找到一些有用的工具脚本.
 
-Warning: since [[https://github.com/jscl-project/jscl][JSCL]] isn't complete Common Lisp,
-you need to be careful when patching with IIIIka
-to make it JSCL compatible.
+Note: migrated from [[https://github.com/jscl-project/jscl][JSCL]] to [[https://turtleware.eu/posts/Common-Lisp-and-WebAssembly.html][WASM ECL]], so full CL.
+But maybe some performance loss while in JS<->Lisp.
+Refer the upstream for lowlevel optimization.
+Or you can contribute my patches:
+[[https://github.com/li-yiyang/Build-WECL-using-Github-CI][li-yiyang/Build-WECL-using-Github-CI]].
 
-注: 因为 [[https://github.com/jscl-project/jscl][JSCL]] 并非完整的 Common Lisp,
-你可能需要使用一些特殊的操作才能使得 IIIIka
-的代码能够在 JSCL 上运行.
+** LLM
+I use LLM to migrate from JSCL to WECL.
+Also fixed a lot of bugs. You can use LLM to contribute,
+but you should be aware what you are doing. 
 
 * How it works 工作原理
-The core code is under =lisp/core.lisp=.
+The core code is under =lisp/iiika.lisp=.
 
-核心代码见 =lisp/core.lisp=.
+核心代码见 =lisp/iiika.lisp=.
 
 The main process is like a DFA (determine finite automation),
 the characters in =iiiika::*rule-table*= is mapped to expanding
@@ -140,3 +136,8 @@ Note: English may not exactly translated to Chinese in this part.
   thank you all for your ikasu name
 
   爆笑命名, 能忍住不笑的是人才
++ [[https://turtleware.eu/posts/Common-Lisp-and-WebAssembly.html][WECL]] (WASM ECL) [[https://turtleware.eu/][Daniel Kochmański]]
+
+  migrated from [[https://github.com/jscl-project/jscl][JSCL]] to WASM ECL (about 6MB wasm file size)
+
+  从 [[https://github.com/jscl-project/jscl][JSCL]] 迁移到了 WASM ECL (大约 6MB 的 wasm 资源加载)
