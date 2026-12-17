@@ -4,7 +4,7 @@
 ;; Description: Character sets in Nintendo Switch input methods
 ;; Author:      凉凉
 ;; Maintainer:  凉凉
-;; Copyright (c) 2025, 凉凉, all rights reserved
+;; Copyright (c) 2026, 凉凉, all rights reserved
 ;; Created: 2026-11-27 15:42
 ;; Version: 0.0.1
 ;; Last-Updated: 2026-11-27 15:42
@@ -43,32 +43,35 @@
 
 ;;;; Utils
 
-(defun make-keyword (elem)
-  "Make keyword (copied from alexandria:make-keyword). "
-  (the keyword (intern (string elem) :keyword)))
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun make-keyword (elem)
+    "Make keyword (copied from alexandria:make-keyword). "
+    (the keyword (intern (string elem) :keyword)))
 
-(defun param-case (str)
-  "Make string like `param-case'. (like `str:param-case'). "
-  (declare (string str))
-  (the string
-       (map 'string
-            (lambda (char)
-              (if (char= char #\_) #\- char))
-            (string-upcase str))))
+  (defun param-case (str)
+    "Make string like `param-case'. (like `str:param-case'). "
+    (declare (string str))
+    (the string
+         (map 'string
+              (lambda (char)
+                (if (char= char #\_) #\- char))
+              (string-upcase str)))))
 
 
 ;;;; Characters
 
 (declaim (type hash-table *character-sets*))
-(defparameter *character-sets*
-  (make-hash-table)
-  "An hashtable for all characters sets.
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defparameter *character-sets*
+    (make-hash-table)
+    "An hashtable for all characters sets.
 
 Key: name of character set
 Val: a plist of (:fwd forward-hash-table :bwd backward-hash-table)
-")
+"))
 
-(defun make-character-set (character-alist &optional char-set)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun make-character-set (character-alist &optional char-set)
   "Create a character set CHAR-SET.
 Return a plist of (:fwd FWD-SET-HASH-TABLE :bwd BWD-SET-HASH-TABLE).
 
@@ -91,7 +94,7 @@ Parameters:
         :for (name . char) :in character-alist
         :do (setf (gethash name fwd-set) char
                   (gethash char bwd-set) name)
-        :finally (return (list :fwd fwd-set :bwd bwd-set))))
+        :finally (return (list :fwd fwd-set :bwd bwd-set)))))
 
 (defmacro defcharacters (name &body characters)
   "Defines a character set with `name' and `characters'.
@@ -155,12 +158,14 @@ For example:
                       (T
                        (error (format NIL "Unsupported character definition of `~A'" def)))))
       `(progn
-         (setf (gethash ',name *character-sets*)
-               (make-character-set ',alist (gethash ',name *character-sets* NIL)))
+         (eval-when (:compile-toplevel :load-toplevel :execute)
+           (setf (gethash ',name *character-sets*)
+                 (make-character-set ',alist (gethash ',name *character-sets* NIL))))
          ',name))))
 
 ;; TODO: fuzzy search
-(defun find-character (search)
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defun find-character (search)
   "Find characters in `*character-sets*'.
 Return values are search-result, (character-setname character-name);
 or `NIL' if could not found.
@@ -195,7 +200,7 @@ Note this will only find the EXACTLY the character.
            (maphash (lambda (name sets)
                       (let ((got (gethash search (getf sets :fwd))))
                         (when got (return-from search (values got (list name search))))))
-                    *character-sets*)))))
+                    *character-sets*))))))
 
 
 ;;;; Core

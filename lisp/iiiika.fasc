@@ -1,0 +1,135 @@
+(#Y(si::bytecodes nil nil (19 0 87 87 87 19 1 87 87 87 19 2 87 87 87 23 12 3 33) #1=#A(t (258) (#"IIIIKA" (#"CL") (#"DEFCHARACTERS" #"DEFRULE" #"IKASU-CHAR" #"IKASU") si::dodefpackage si::select-package iiiika::make-keyword ext::location (defun iiiika::make-keyword) (#2=#P"/Users/ryo/Code/iiiika/lisp/iiiika.lisp" . 1179) ext::annotate :lambda-list (iiiika::elem) iiiika::elem string :keyword intern #Y(iiiika::make-keyword nil nil (28 52 12 30 12 0 20 13 15 18 14 23 2 15 33) #1# nil 1) si::fset function "Make keyword (copied from alexandria:make-keyword). " si::set-documentation iiiika::param-case (defun iiiika::param-case) (#2# . 1179) (iiiika::str) iiiika::str char #\_ char= #\- #Y(nil nil nil (28 52 26 30 16 0 19 27 23 2 28 46 6 1 29 83 45 4 12 0 83 33) #1# nil 1) string-upcase map #Y(iiiika::param-case nil nil (28 52 25 30 19 13 1 30 15 16 0 23 1 31 15 23 3 32 33) #1# nil 1) "Make string like `param-case'. (like `str:param-case'). " (type hash-table iiiika::*character-sets*) proclaim iiiika::*character-sets* si::*make-special make-hash-table variable "An hashtable for all characters sets.
+
+Key: name of character set
+Val: a plist of (:fwd forward-hash-table :bwd backward-hash-table)
+" (defparameter iiiika::*character-sets*) (#2# . 1723) iiiika::make-character-set (defun iiiika::make-character-set) (#2# . 1975) (iiiika::character-alist &optional iiiika::char-set) iiiika::character-alist iiiika::char-set :fwd getf iiiika::fwd-set :bwd iiiika::bwd-set #:loop-list8 iiiika::name 0 #:loop-desetq-temp si::hash-set #Y(iiiika::make-character-set nil nil (28 52 48 29 47 2 87 53 49 30 68 70 126 16 1 18 50 23 2 51 47 4 23 0 39 52 52 16 1 18 53 23 2 51 47 4 23 0 39 52 54 87 87 16 0 53 55 53 26 53 56 67 57 71 2 2 56 12 5 2 46 4 40 8 1 12 5 8 52 58 12 9 4 58 7 12 9 5 58 9 12 9 58 6 50 1 12 5 9 58 5 16 7 16 3 16 6 23 3 59 16 6 16 4 16 7 23 3 59 40 8 0 18 50 16 3 18 53 12 4 6 4 83 42 2 72 50 1 83 50 3 50 1 50 1 50 1 73 33) #1# nil 10) "Create a character set CHAR-SET.
+Return a plist of (:fwd FWD-SET-HASH-TABLE :bwd BWD-SET-HASH-TABLE).
+
+Parameters:
++ CHARACTER-ALIST: an assoc list with elements like
+
+      (:name . char)
+
+  for example:
+
+      (:question-mark . #?)
+
++ CHAR-SET:
+  + nil
+  + a plist of (:fwd forward-hash-table :bwd backward-hash-table)
+" iiiika::defcharacters (defmacro iiiika::defcharacters) (#2# . 2812) (iiiika::name &body iiiika::characters) #:g30 #:g29 #:g31 si::dm-too-few-arguments iiiika::characters iiiika::prefix "~A-~C" format char-name #Y(iiiika::char->cons nil nil (28 52 26 29 47 2 87 53 71 30 12 1 46 13 87 19 72 16 1 16 0 23 4 73 45 9 12 0 20 74 15 23 1 21 15 23 1 31 15 23 1 5 15 12 0 3 83 33) #1# nil 2) iiiika::alist #:loop-list49 iiiika::def characterp stringp #\  #Y(nil nil nil (28 52 26 30 16 0 19 81 23 2 28 86 83 46 14 16 0 37 0 22 1 15 13 1 3 59 1 83 33) #1# #A(t (2) (-6 -7)) 1) consp #:g60 #:g61 iiiika::start iiiika::end si::dm-too-many-arguments char-code #:loop-limit62 iiiika::code > code-char 1+ "Unsupported character definition of `~A'" error progn eval-when (:compile-toplevel :load-toplevel :execute) setf gethash quote (iiiika::*character-sets* nil) #Y(iiiika::defcharacters nil nil (28 52 66 28 52 67 30 12 0 5 52 68 12 2 86 46 6 16 0 23 1 69 12 2 4 15 12 2 5 58 2 26 52 56 12 2 52 70 34 1 75 85 52 76 87 16 4 53 77 53 78 67 57 71 2 2 243 12 7 2 46 4 40 9 1 12 7 8 58 8 12 7 9 58 7 12 8 20 79 46 15 16 8 36 5 22 1 15 12 6 3 58 6 45 202 12 8 20 80 46 12 87 39 82 15 16 8 23 3 32 45 185 12 8 5 20 83 46 151 12 8 52 84 12 10 52 85 12 11 86 46 6 16 10 23 1 69 12 11 4 15 12 11 5 58 11 26 52 71 12 11 86 46 6 16 10 23 1 69 12 11 4 15 12 11 5 58 11 26 52 86 12 11 86 46 6 16 10 23 1 69 12 11 4 15 12 11 5 58 11 26 52 87 12 11 46 6 16 10 23 1 88 12 13 20 89 15 12 14 20 89 15 53 90 53 91 67 57 71 2 2 39 16 16 16 15 23 2 92 46 4 40 17 1 12 16 20 93 15 16 12 36 5 22 2 15 12 6 3 58 6 12 16 20 94 58 16 40 17 0 72 50 1 50 2 50 5 45 28 12 8 20 83 46 10 16 8 12 6 3 58 6 45 13 87 19 95 16 8 23 3 73 15 23 1 96 40 9 0 72 50 1 50 2 19 97 19 98 19 99 19 100 19 101 19 102 12 3 6 2 15 1 37 6 3 15 19 44 19 102 12 6 6 2 15 19 101 19 102 12 3 6 2 15 1 103 7 3 6 3 6 3 6 3 15 19 102 12 3 6 2 6 3 83 50 1 50 1 33) #1# nil 18) t "Defines a character set with `name' and `characters'.
+
+Syntax:
+
+    (defcharacters NAME
+      [(NAME . SINGLE-CHAR)
+      |A-STRING-OF-CHARACTER
+      |(PREFIX START END)]*)
+
+Parameters:
++ NAME: keyword of character set name
++ CHARACTERS: each element should be like
+  + single-char
+
+        (:name . single-char) ;; the single character
+
+  + string
+
+        (:name . string)  ;; each character (not string)
+                          ;; will be converted into CHAR-NAME keyword
+                          ;; as the character
+
+  + range
+
+        (:prefix start end) ;; each character (from start to end)
+                            ;; will be converted into PREFIX-CHAR keyword
+
+For example:
+
+    \"?!@\"             ;; => #? #! #@
+    (:english :lower-x) ;; => #x
+    (:english :upper-y) ;; => #Y
+" iiiika::find-character (defun iiiika::find-character) (#2# . 5241) (search) search listp #:g102 #:g103 iiiika::set-name set iiiika::chr iiiika::sets iiiika::got #Y(nil nil nil (28 52 56 28 52 118 30 17 0 16 1 18 53 23 2 51 15 23 2 101 52 119 12 2 83 46 14 16 2 16 0 12 2 6 2 15 82 2 43 1 50 1 33) #1# #A(t (2) (-1 -2)) 3) maphash #Y(nil nil nil (28 52 56 28 52 118 30 17 0 16 1 18 50 23 2 51 15 23 2 101 52 119 12 2 83 46 14 16 2 16 0 13 0 6 2 15 82 2 43 1 50 1 33) #1# #A(t (2) (-1 -2)) 3) #Y(iiiika::find-character nil nil (28 52 111 30 12 0 86 46 5 85 83 45 198 12 0 20 112 46 156 12 0 52 113 12 1 52 114 12 2 86 46 6 16 1 23 1 69 12 2 4 15 12 2 5 58 2 26 52 115 12 2 86 46 6 16 1 23 1 69 12 2 4 15 12 2 5 58 2 26 52 26 12 2 46 6 16 1 23 1 88 16 3 18 37 23 2 101 52 116 12 5 83 46 75 12 4 20 79 46 36 16 4 16 5 18 53 23 2 51 15 23 2 101 52 56 12 6 83 46 12 16 6 16 3 12 6 6 2 15 82 2 50 1 45 34 16 4 16 5 18 50 23 2 51 15 23 2 101 52 117 12 6 83 46 12 16 6 16 3 12 4 6 2 15 82 2 50 1 50 1 50 4 45 37 12 0 20 79 46 17 67 111 70 11 39 120 15 14 37 21 121 50 1 73 45 15 67 111 70 11 39 122 15 14 37 21 121 50 1 73 33) #1# nil 7) "Find characters in `*character-sets*'.
+Return values are search-result, (character-setname character-name);
+or `NIL' if could not found.
+
+Parameter:
++ SEARCH:
+  + explicitly: (:character-set-name :character-name)
+  + explicitly but no character-name: (:character-set-name char)
+  + ambigiously: char or character-name
+
+Note this will only find the EXACTLY the character.
+" iiiika::iiiika-error (defclass iiiika::iiiika-error) (#2# . 6796) (error) ((:initargs (:elem) :name iiiika::elem) (:initargs (:msg) :name iiiika::msg)) clos::load-defclass iiiika::unknown-rule (defclass iiiika::unknown-rule) (#2# . 6900) (iiiika::iiiika-error) iiiika::invalid-rule (defclass iiiika::invalid-rule) (#2# . 6951) (iiiika::iiiika-error) (type boolean iiiika::*strictp*) iiiika::*strictp* (defparameter iiiika::*strictp*) (#2# . 7038) (type (or character string) iiiika::*default-fallback-character*) iiiika::*default-fallback-character* "ロ" "Default fallback character when `ikasu-char' failed
+to find rule for the input character. " (defparameter iiiika::*default-fallback-character*) (#2# . 7134) (type hash-table iiiika::*rule-table*) iiiika::*rule-table* "A simplified mapping rule table.
+
+The rule table should be like:
+
+    {char | keyword} -> ({char | keyword | list})
+
+FROM
++ `char' chinese word;
++ `keyword' nickname of the `char',
+  also could be used as defining phrase and shortcuts;
+
+TO
++ `char' and `keyword' should be another FROM element
+  in `*rule-table*';
++ `list' should be the character (use `find-character'
+  to index the character)
+
+Use `defrule' and `defrule*' to define the mapping rule.
+" (defparameter iiiika::*rule-table*) (#2# . 7323) iiiika::ikasu-char (defun iiiika::ikasu-char) (#2# . 7830) (char &optional (iiiika::fallback iiiika::*default-fallback-character*)) iiiika::fallback #:g113 #:g114 si::temp #Y(nil nil nil (28 52 161 30 12 0 59 0 41 1 0 33) #1# #A(t (2) (-4 -5)) 1) si::*handler-clusters* make-string-output-stream stream #:g117 #3=(or character keyword) typep mapcar write-char :elem :msg :unknown-rule list :unknown-char (#3# list) si::etypecase-error #Y(iiiika::evaluate nil nil (28 52 26 30 12 0 52 166 16 1 19 167 23 2 168 46 56 37 0 15 16 0 18 150 23 2 101 15 23 2 169 83 47 37 12 0 20 79 46 6 16 0 23 1 107 46 8 16 0 17 1 23 2 170 83 47 14 19 131 18 171 16 0 18 172 18 173 23 5 96 45 45 16 1 19 174 23 2 168 46 30 16 0 23 1 107 83 47 14 19 131 18 171 16 0 18 172 18 175 23 5 96 15 17 1 23 2 170 45 7 16 1 1 176 21 177 50 1 33) #1# #A(t (2) (-7 -6)) 2) get-output-stream-string close iiiika::err iiiika::msg slot-value #Y(iiiika::ikasu-char nil nil (28 52 26 29 47 3 18 144 53 158 30 67 159 70 94 85 52 160 67 57 71 1 49 19 131 39 162 3 6 1 15 14 163 3 55 163 23 0 164 52 165 74 17 35 1 178 16 0 36 6 22 1 50 1 12 5 20 179 75 16 5 23 1 180 76 50 1 42 2 51 1 12 3 52 181 16 1 16 5 1 182 21 183 15 16 5 1 12 21 183 6 2 15 82 2 50 1 42 2 72 50 1 83 50 1 50 1 73 33) #1# nil 7) "Make char ikasu by `*rule-table*'.
+Return an ikasu string. " iiiika::ikasu (defun iiiika::ikasu) (#2# . 8973) (iiiika::input) iiiika::input iiiika::whitespace iiiika::output #\Newline write-string #Y(nil nil nil (28 52 26 30 16 0 19 193 23 2 28 47 8 16 0 19 81 23 2 28 46 20 13 0 86 83 46 12 14 105 59 0 19 81 17 1 23 2 170 45 15 85 59 0 16 0 23 1 154 15 17 1 23 2 194 33) #1# #A(t (2) (-2 -3)) 1) #Y(iiiika::ikasu nil nil (28 52 190 30 85 52 191 23 0 164 52 192 74 15 87 39 195 15 16 0 23 3 32 12 2 20 179 75 16 2 23 1 180 76 50 1 50 1 33) #1# nil 3) "Make `input' ikasu.
+Return an ikasu output string.
+The input white spaces will be ignored
+and turned into single white space. " iiiika::define-rule (defun iiiika::define-rule) (#2# . 9624) (iiiika::from iiiika::to &optional (iiiika::strict iiiika::*strictp*)) iiiika::from iiiika::to iiiika::strict #:loop-list126 keywordp :invalid-to-elem warn :locked-from #Y(iiiika::define-rule nil nil (28 52 202 28 52 203 29 47 3 18 140 53 204 30 87 16 1 53 205 53 12 67 57 71 2 2 80 12 3 2 46 4 40 5 1 12 3 8 58 4 12 3 9 58 3 12 4 20 79 47 18 12 4 20 206 47 12 12 4 20 112 46 6 16 4 23 1 107 86 46 33 12 2 46 16 19 135 18 171 16 4 18 172 18 207 23 5 96 45 14 19 135 18 171 16 4 18 172 18 207 23 5 208 40 5 0 72 50 1 50 2 16 0 23 1 107 46 35 12 2 46 16 19 135 18 171 16 0 18 172 18 209 23 5 96 45 14 19 135 18 171 16 0 18 172 18 209 23 5 208 45 10 16 0 18 150 16 1 23 3 59 12 0 83 33) #1# nil 6) "Define rule for the `from' to `to'.
+Return values are `from'.
+
+Arguments:
++ `from'   should be {character | keyword}
+  `from'   should not be character;
++ `to'     should be ({character | keyword | list})
++ `strict' raise error/warn when:
+  + `from' is invalid ---> invalid-from-rule
+  + `to'   is invalid ---> invalid-to-rule
+" iiiika::defrule (defmacro iiiika::defrule) (#2# . 10679) (iiiika::from &rest iiiika::to) #:g131 #:g130 #:g132 iiiika::tree iiiika::sub second third #Y(iiiika::iter nil nil (28 52 220 30 12 0 83 46 83 12 0 20 112 46 28 12 0 4 20 206 46 21 12 0 20 221 20 206 46 13 12 0 20 222 86 46 6 16 0 23 1 107 46 16 19 102 12 0 6 2 15 13 0 3 59 0 83 45 33 12 0 20 83 46 19 12 0 4 15 37 1 22 1 12 0 5 15 37 1 22 1 45 9 16 0 13 0 3 59 0 83 33) #1# #A(t (2) (-2 -3)) 1) nreverse #Y(iiiika::flatten nil nil (28 52 219 30 85 52 174 35 1 223 16 0 36 2 22 1 50 1 12 1 20 224 50 1 33) #1# nil 3) #:g157 #4=(or character keyword) identity symbol (#4# string symbol list) #Y(iiiika::to-elem nil nil (28 52 12 30 12 0 52 226 16 1 19 227 23 2 168 46 6 12 0 83 45 61 16 1 19 13 23 2 168 46 13 19 174 38 228 15 16 0 23 3 32 45 40 16 1 19 229 23 2 168 46 6 12 0 83 45 26 16 1 19 174 23 2 168 46 11 37 0 15 16 0 23 2 169 45 7 16 1 1 230 21 177 50 1 33) #1# #A(t (1) (-7)) 2) #:g159 #5=(or character keyword) aref (#5# string) #Y(iiiika::single-rule nil nil (28 52 202 28 52 203 30 12 0 52 232 16 2 19 233 23 2 168 46 5 12 0 45 25 16 2 19 13 23 2 168 46 10 16 0 11 0 23 2 234 45 7 16 2 1 235 21 177 50 1 52 202 19 198 16 2 19 174 16 1 37 0 22 1 3 6 3 83 50 1 33) #1# #A(t (1) (-6)) 3) atom #:loop-list160 iiiika::fr #:loop-list-head161 #:loop-list-tail162 rplacd #Y(iiiika::defrule nil nil (28 52 216 28 52 217 30 12 0 5 52 218 12 2 86 46 6 16 0 23 1 69 12 2 4 15 12 2 5 58 2 26 52 202 12 2 52 203 35 3 225 231 236 36 6 15 16 4 23 2 169 52 203 12 3 20 237 46 11 16 3 16 8 36 7 22 2 45 84 19 97 68 70 76 87 16 3 53 238 53 239 85 6 1 52 240 12 12 52 241 67 57 71 2 2 38 12 10 2 46 4 40 14 1 12 10 8 58 11 12 10 9 58 10 16 13 16 11 16 8 36 7 22 2 6 1 58 13 21 242 40 14 0 12 12 5 83 42 9 72 50 1 50 2 50 2 50 1 73 7 2 83 50 1 50 3 33) #1# nil 15) "Wrap for `define-rule' for easy rule definition.
+
+Syntax:
++ `from'
+
+    {
+      character ---> character
+    | string    ---> only use first character
+    | keyword   ---> keyword
+    | symbol    ---> variable
+    | list      ---> multiple from
+    }
++ `to' elem:
+
+   {
+     character ---> character
+   | string    ---> list of character
+   | list      ---> list of `to' elem
+   | keyword   ---> keyword
+   | symbol    ---> variable
+   }
+
+Example:
+
+    (defrule \"他\" :单人旁 #也)
+" iiiika::defrule* (defmacro iiiika::defrule*) (#2# . 12620) (&body iiiika::bindings) #:g194 #:g193 #:g195 iiiika::bindings #:loop-list199 #:loop-list-head200 #:loop-list-tail201 #Y(iiiika::defrule* nil nil (28 52 249 28 52 250 30 12 0 5 52 251 12 2 52 252 19 97 68 70 95 87 87 16 3 53 253 53 203 53 202 85 6 1 52 254 12 8 52 255 67 57 71 2 2 54 12 5 2 46 4 40 10 1 12 5 8 52 58 12 11 4 58 7 12 11 5 58 11 12 11 58 6 50 1 12 5 9 58 5 16 9 19 212 16 7 12 6 7 3 6 1 58 9 21 242 40 10 0 12 8 5 83 42 4 72 50 1 50 2 50 3 50 1 73 7 2 83 33) #1# nil 12) "Define multiple rules.
+
+Syntax:
+The `bindings' of each rule definition should
+be like:
+
+   (from . to)
+
+Example:
+
+    (defrule*
+      (#力 (:katakana :ka))
+      (#工 (:katakana :e)))
+
+See `defrule' for each `from' and `to' syntax. ")) nil 0) #Y(si::bytecodes nil nil (1 0 20 4 33) #1# nil 0) #Y(si::bytecodes nil nil (19 5 19 6 19 7 19 8 23 4 9 19 5 18 10 87 19 11 23 4 9 19 5 1 16 15 23 2 17 19 5 19 18 19 19 23 3 20 19 21 19 6 19 22 19 23 23 4 9 19 21 18 10 87 19 24 23 4 9 19 21 1 33 15 23 2 17 19 21 19 18 19 34 23 3 20 1 21 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 35 23 1 36 33) #1# nil 0) #Y(si::bytecodes nil nil (1 37 20 38 23 0 39 60 37 19 37 19 40 19 41 23 3 20 19 37 19 6 19 42 19 43 23 4 9 1 37 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 44 19 6 19 45 19 46 23 4 9 19 44 18 10 87 19 47 23 4 9 19 44 1 60 15 23 2 17 19 44 19 18 19 61 23 3 20 1 44 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 62 19 6 19 63 19 64 23 4 9 19 62 18 10 87 19 65 23 4 9 19 62 1 104 15 18 105 11 2 23 4 17 19 62 19 18 19 106 23 3 20 1 62 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 107 19 6 19 108 19 109 23 4 9 19 107 18 10 87 19 110 23 4 9 19 107 1 123 15 23 2 17 19 107 19 18 19 124 23 3 20 1 107 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 125 19 6 19 126 19 127 23 4 9 19 125 19 128 19 129 87 23 4 130 1 125 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 131 19 6 19 132 19 133 23 4 9 19 131 19 134 87 87 23 4 130 1 131 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 135 19 6 19 136 19 137 23 4 9 19 135 19 138 87 87 23 4 130 1 135 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 139 23 1 36 33) #1# nil 0) #Y(si::bytecodes nil nil (1 140 20 38 14 105 60 140 19 140 19 6 19 141 19 142 23 4 9 1 140 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 143 23 1 36 33) #1# nil 0) #Y(si::bytecodes nil nil (1 144 20 38 1 145 60 144 19 144 19 40 19 146 23 3 20 19 144 19 6 19 147 19 148 23 4 9 1 144 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 149 23 1 36 33) #1# nil 0) #Y(si::bytecodes nil nil (1 150 20 38 23 0 39 60 150 19 150 19 40 19 151 23 3 20 19 150 19 6 19 152 19 153 23 4 9 1 150 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 154 19 6 19 155 19 156 23 4 9 19 154 18 10 87 19 157 23 4 9 19 154 1 184 15 23 2 17 19 154 19 18 19 185 23 3 20 1 154 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 186 19 6 19 187 19 188 23 4 9 19 186 18 10 87 19 189 23 4 9 19 186 1 196 15 23 2 17 19 186 19 18 19 197 23 3 20 1 186 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 198 19 6 19 199 19 200 23 4 9 19 198 18 10 87 19 201 23 4 9 19 198 1 210 15 23 2 17 19 198 19 18 19 211 23 3 20 1 198 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 212 19 6 19 213 19 214 23 4 9 19 212 18 10 87 19 215 23 4 9 19 212 1 243 15 18 105 11 2 23 4 17 19 212 19 18 19 244 23 3 20 1 212 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 245 19 6 19 246 19 247 23 4 9 19 245 18 10 87 19 248 23 4 9 19 245 1 256 15 18 105 11 1 23 4 17 19 245 19 18 19 257 23 3 20 1 245 83 33) #1# nil 0))

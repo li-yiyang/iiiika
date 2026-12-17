@@ -1,0 +1,94 @@
+(#Y(si::bytecodes nil nil (1 0 20 1 33) #1=#A(t (173) (#"IIIIKA/WEB" si::select-package iiiika/web::*default-language* si::*make-special :cn-zh variable "Default UI language. " si::set-documentation ext::location (defparameter iiiika/web::*default-language*) (#2=#P"/Users/ryo/Code/iiiika/lisp/config.lisp" . 355) ext::annotate iiiika/web::*language* "The UI language.
+
+By default, the language is `*default-language*'.
+Possible options:
++ `:en'
++ `:cn-zh'
++ ... (translation contribute is wanted)
+
+To contribute translations, use `deftranslation'
+macro for defining the translations. " (defparameter iiiika/web::*language*) (#2# . 355) iiiika/web::*common-message* make-hash-table "The common message goes here.
+
+Use `deftranslation'. " (defparameter iiiika/web::*common-message*) (#2# . 759) iiiika/web::*byname* "The general CommonMsg/Byname Table.
+
+The hash table is like:
+
+    language -> [adj, noun]
+
+where `adj' and `noun' is an array.
+
+Use `define-byname-adj' and `define-byname-noun' to
+sets the byname tags.
+
+Note: please refer to `scripts/splat3-gen.lisp' and
+`scripts/splat3_CNzh_unicode.json'.
+
+Credit: Jeanny's repo*.
+*: https://github.com/Leanny/splat3" (defparameter iiiika/web::*byname*) (#2# . 870) iiiika/web::deftranslation (defmacro iiiika/web::deftranslation) (#2# . 1271) :lambda-list (iiiika/web::language &body iiiika/web::translations) #:g2 #:g1 #:g3 si::dm-too-few-arguments iiiika/web::language iiiika/web::translations "TRANS" gensym iiiika/web::message let (make-hash-table) #:loop-list7 iiiika/web::translation iiiika/web::ui #:loop-list-head8 #:loop-list-tail9 0 #:loop-desetq-temp (keywordp iiiika/web::ui) si::assert-failure keywordp (stringp iiiika/web::translation) stringp setf gethash quote rplacd append #Y(iiiika/web::deftranslation nil nil (28 52 30 28 52 31 30 12 0 5 52 32 12 2 86 46 6 16 0 23 1 33 12 2 4 15 12 2 5 58 2 26 52 34 12 2 52 35 19 36 23 1 37 52 38 19 39 16 5 1 40 6 2 6 1 15 68 70 137 87 87 16 4 53 41 53 42 53 43 85 6 1 52 44 12 10 52 45 67 46 71 2 2 95 12 7 2 46 4 40 12 1 12 7 8 52 47 12 13 4 58 9 12 13 5 58 13 12 13 4 58 8 50 1 12 7 9 58 7 45 6 19 48 23 1 49 12 9 20 50 86 47 -11 45 6 19 51 23 1 49 12 8 20 52 86 47 -11 16 11 19 53 19 54 19 55 12 9 6 2 15 12 5 6 3 15 12 8 6 3 6 1 58 11 21 56 40 12 0 12 10 5 83 42 6 72 50 1 83 50 2 50 3 50 1 73 15 19 53 19 54 19 55 12 3 6 2 15 1 16 6 3 15 12 5 6 3 6 1 15 23 2 57 7 3 83 50 1 33) #1# nil 14) t si::fset function "Define the translation of IIIIka.
+
+Syntax:
+`translations' should be like:
+
+    (:ui \"Translation\")
+
+Example:
+
+    (deftranslation :cn-ika
+      (:help \"鱿点不会用\")
+      (:like \"鱿型\"))
+
+See `jscl/translation-<language>.lisp' for details.
+See `scripts/jscl-compile.lisp' for how translation parts
+are compiled seperately as modules to load. " iiiika/web::getui (defun iiiika/web::getui) (#2# . 2105) (iiiika/web::ui &optional (iiiika/web::language iiiika/web::*language*)) characterp string iiiika/web::gethash* "ロロロ" #Y(iiiika/web::single nil nil (28 52 43 30 12 0 20 52 46 6 12 0 83 45 40 12 0 20 67 46 7 12 0 20 68 45 28 18 16 17 0 16 0 23 3 69 83 47 16 18 16 18 2 16 0 23 3 69 83 47 4 1 70 83 33) #1# #A(t (1) (-2)) 1) listp make-string-output-stream stream #:loop-list17 iiiika/web::single-ui write-string #\  write-char get-output-stream-string close #Y(iiiika/web::getui nil nil (28 52 43 29 47 3 18 12 53 34 30 34 1 71 12 0 20 72 46 81 23 0 73 52 74 74 64 87 16 0 53 75 53 76 67 46 71 2 2 41 12 4 2 46 4 40 6 1 12 4 8 58 5 12 4 9 58 4 16 5 36 2 22 1 15 16 3 23 2 77 19 78 16 3 23 2 79 40 6 0 72 50 1 50 2 12 3 20 80 75 16 3 23 1 81 76 50 1 45 7 16 0 36 2 22 1 50 1 33) #1# nil 7) "Get UI message for `language'.
+
+If `ui' is not known to `language',
+will fallback to `*default-language*'.
+If `*default-language*' fails to render `ui',
+will render `ui' as `ロロロ'. (Katakana RO, RO, RO)
+
+Note: why `ロロロ'?
+Normally if computer fails to render the character,
+it will render white square `□'. So in chinese,
+we are calling it `口' (kǒu, mouse, 嘴). To render it
+using Splatoon fonts, using Katakana RO character. " iiiika/web::ensure-byname-slot (defun iiiika/web::ensure-byname-slot) (#2# . 3142) (iiiika/web::language) make-array iiiika/web::byname :adjustable :fill-pointer si::aset si::hash-set #Y(iiiika/web::ensure-byname-slot nil nil (28 52 34 30 16 0 18 21 23 2 54 86 83 46 61 11 2 23 1 88 52 89 16 1 11 0 11 0 18 90 18 59 18 91 11 0 23 5 88 15 23 3 92 16 1 11 1 11 0 18 90 18 59 18 91 11 0 23 5 88 15 23 3 92 16 0 18 21 16 1 23 3 93 50 1 33) #1# nil 2) "Ensure the existance of byname [adj, noun] structure. " iiiika/web::define-byname--aref (defmacro iiiika/web::define-byname--aref) (#2# . 3522) (iiiika/web::language aref &body iiiika/web::tags) #:g33 #:g32 #:g34 aref iiiika/web::tags :expand second eq iiiika/web::expand-p progn iiiika/web::list->array iiiika/web::array->list #Y(iiiika/web::define-byname--aref nil nil (28 52 100 28 52 101 30 12 0 5 52 102 12 2 86 46 6 16 0 23 1 33 12 2 4 15 12 2 5 58 2 26 52 34 12 2 86 46 6 16 0 23 1 33 12 2 4 15 12 2 5 58 2 26 52 103 12 2 52 104 12 3 20 72 83 46 9 18 105 12 3 20 106 21 107 15 12 3 20 72 46 7 12 3 4 83 45 4 12 3 83 15 53 34 53 108 19 109 19 84 19 55 12 6 6 2 6 2 15 12 7 46 38 19 53 19 103 19 54 19 55 12 6 6 2 15 1 21 6 3 15 12 4 6 3 15 19 110 19 55 12 5 6 2 6 2 6 3 45 65 19 53 19 103 19 54 19 55 12 6 6 2 15 1 21 6 3 15 12 4 6 3 15 19 110 19 57 19 111 19 103 19 54 19 55 12 6 6 2 15 1 21 6 3 15 12 4 6 3 6 2 15 19 55 12 5 6 2 6 3 6 2 6 3 6 3 83 50 2 33) #1# nil 8) "Define the `*byname*' of nth `aref'. " iiiika/web::define-byname-adj (defmacro iiiika/web::define-byname-adj) (#2# . 4431) (iiiika/web::language &body iiiika/web::adj-tags) #:g36 #:g35 #:g37 iiiika/web::adj-tags #Y(iiiika/web::define-byname-adj nil nil (28 52 118 28 52 119 30 12 0 5 52 120 12 2 86 46 6 16 0 23 1 33 12 2 4 15 12 2 5 58 2 26 52 34 12 2 52 121 19 96 16 3 11 0 12 4 7 4 83 33) #1# nil 5) "Define the Byname adjactive tags.
+
+Syntax:
+`language' could be:
+
+    :lang           ;; like `:cn-zh' for language
+
+or
+
+    (:lang :expand) ;; to expanding the exisiting adj list
+
+if not setting `:expand', will overwrite the original adj list.
+
+Note: please refer to `scripts/splat3-gen.lisp' for
+generating the adj from `scripts/splat3_CNzh_unicode.json'.
+
+Edit the `define-byname-adj' manually is only recommanded
+when you what to add your own adj for the byname. " iiiika/web::define-byname-noun (defmacro iiiika/web::define-byname-noun) (#2# . 5006) (iiiika/web::language &body iiiika/web::noun-tags) #:g39 #:g38 #:g40 iiiika/web::noun-tags #Y(iiiika/web::define-byname-noun nil nil (28 52 128 28 52 129 30 12 0 5 52 130 12 2 86 46 6 16 0 23 1 33 12 2 4 15 12 2 5 58 2 26 52 34 12 2 52 131 19 96 16 3 11 1 12 4 7 4 83 33) #1# nil 5) "Define the Byname noun tags.
+
+Syntax:
+`language' could be:
+
+    :lang           ;; like `:cn-zh' for language
+
+or
+
+    (:lang :expand) ;; to expanding the exisiting adj list
+
+if not setting `:expand', will overwrite the original adj list.
+
+Note: please refer to `scripts/splat3-gen.lisp' for
+generating the noun from `scripts/splat3_CNzh_unicode.json'.
+
+Edit the `define-byname-noun' manually is only recommanded
+when you what to add your own adj for the byname. " iiiika/web::get-byname--aref (defun iiiika/web::get-byname--aref) (#2# . 5581) (aref &optional iiiika/web::id (iiiika/web::language iiiika/web::*language*)) iiiika/web::id length mod random #Y(iiiika/web::get-byname--aref nil nil (28 52 103 29 47 2 87 53 138 29 47 3 18 12 53 34 30 16 2 18 21 23 2 54 83 47 8 18 2 18 21 23 2 54 15 16 0 23 2 103 52 104 12 1 46 11 16 1 12 3 20 139 21 140 45 9 12 3 20 139 15 23 1 141 52 138 16 3 16 4 23 2 103 15 16 4 82 2 50 2 33) #1# nil 5) "Get tag of `id' for byname with `aref'.
+Return values are tag, id of tag.
+
+If `id' is `NIL', will return random `id'. " iiiika/web::get-byname-adj (defmacro iiiika/web::get-byname-adj) (#2# . 6139) (&optional iiiika/web::adj (iiiika/web::language iiiika/web::*language*)) #:g42 #:g41 #:g43 iiiika/web::adj si::dm-too-many-arguments #Y(iiiika/web::get-byname-adj nil nil (28 52 148 28 52 149 30 12 0 5 52 150 12 2 46 13 12 2 4 15 12 2 5 58 2 26 45 2 85 52 151 12 2 46 13 12 2 4 15 12 2 5 58 2 26 45 3 14 12 52 34 12 2 46 6 16 0 23 1 152 19 134 11 0 16 3 12 4 6 4 83 33) #1# nil 5) iiiika/web::get-byname-noun (defmacro iiiika/web::get-byname-noun) (#2# . 6243) (&optional iiiika/web::noun (iiiika/web::language iiiika/web::*language*)) #:g45 #:g44 #:g46 iiiika/web::noun #Y(iiiika/web::get-byname-noun nil nil (28 52 158 28 52 159 30 12 0 5 52 160 12 2 46 13 12 2 4 15 12 2 5 58 2 26 45 2 85 52 161 12 2 46 13 12 2 4 15 12 2 5 58 2 26 45 3 14 12 52 34 12 2 46 6 16 0 23 1 152 19 134 11 1 16 3 12 4 6 4 83 33) #1# nil 5) iiiika/web::get-byname (defun iiiika/web::get-byname) (#2# . 6350) (&optional iiiika/web::adj iiiika/web::noun (iiiika/web::language iiiika/web::*language*)) cons list mapcar values-list #Y(iiiika/web::get-byname nil nil (29 47 2 87 53 151 29 47 2 87 53 161 29 47 3 18 12 53 34 30 38 167 15 19 168 11 0 16 0 16 2 23 3 134 79 25 27 15 19 168 11 1 16 1 16 2 23 3 134 79 25 27 15 23 3 169 20 170 33) #1# nil 3) "Get Byname as cons.
+Return values are (adj . noun), (adj-id . noun-id).
+
+If `adj' or `noun' is `NIL', return a random `adj' or `noun';
+or `adj' or `noun' should be the index. ")) nil 0) #Y(si::bytecodes nil nil (1 2 20 3 14 4 60 2 19 2 19 5 19 6 23 3 7 19 2 19 8 19 9 19 10 23 4 11 1 12 20 3 14 4 60 12 19 12 19 5 19 13 23 3 7 19 12 19 8 19 14 19 15 23 4 11 1 12 83 33) #1# nil 0) #Y(si::bytecodes nil nil (1 16 20 3 23 0 17 60 16 19 16 19 5 19 18 23 3 7 19 16 19 8 19 19 19 20 23 4 11 1 16 83 33) #1# nil 0) #Y(si::bytecodes nil nil (1 21 20 3 23 0 17 60 21 19 21 19 5 19 22 23 3 7 19 21 19 8 19 23 19 24 23 4 11 1 21 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 25 19 8 19 26 19 27 23 4 11 19 25 18 28 87 19 29 23 4 11 19 25 1 58 15 18 59 11 2 23 4 60 19 25 19 61 19 62 23 3 7 1 25 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 63 19 8 19 64 19 65 23 4 11 19 63 18 28 87 19 66 23 4 11 19 63 1 82 15 23 2 60 19 63 19 61 19 83 23 3 7 1 63 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 84 19 8 19 85 19 86 23 4 11 19 84 18 28 87 19 87 23 4 11 19 84 1 94 15 23 2 60 19 84 19 61 19 95 23 3 7 1 84 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 96 19 8 19 97 19 98 23 4 11 19 96 18 28 87 19 99 23 4 11 19 96 1 112 15 18 59 11 3 23 4 60 19 96 19 61 19 113 23 3 7 1 96 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 114 19 8 19 115 19 116 23 4 11 19 114 18 28 87 19 117 23 4 11 19 114 1 122 15 18 59 11 2 23 4 60 19 114 19 61 19 123 23 3 7 1 114 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 124 19 8 19 125 19 126 23 4 11 19 124 18 28 87 19 127 23 4 11 19 124 1 132 15 18 59 11 2 23 4 60 19 124 19 61 19 133 23 3 7 1 124 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 134 19 8 19 135 19 136 23 4 11 19 134 18 28 87 19 137 23 4 11 19 134 1 142 15 23 2 60 19 134 19 61 19 143 23 3 7 1 134 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 144 19 8 19 145 19 146 23 4 11 19 144 18 28 87 19 147 23 4 11 19 144 1 153 15 18 59 11 3 23 4 60 1 144 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 154 19 8 19 155 19 156 23 4 11 19 154 18 28 87 19 157 23 4 11 19 154 1 162 15 18 59 11 3 23 4 60 1 154 83 33) #1# nil 0) #Y(si::bytecodes nil nil (19 163 19 8 19 164 19 165 23 4 11 19 163 18 28 87 19 166 23 4 11 19 163 1 171 15 23 2 60 19 163 19 61 19 172 23 3 7 1 163 83 33) #1# nil 0))

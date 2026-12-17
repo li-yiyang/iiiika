@@ -13,18 +13,17 @@
     <script type="text/javascript" charset="utf-8" src="js/boot.js"></script>
     <script type="text/javascript" charset="utf-8" src="js/wecl.js"></script>
 
-    <!-- IIIIka Core -->
-    <script type="text/common-lisp" charset="utf-8" src="lisp/iiiika.lisp"></script>
-    <script type="text/common-lisp" charset="utf-8" src="lisp/character-sets.lisp"></script>
-    <script type="text/common-lisp" charset="utf-8" src="lisp/base.lisp"></script>
+    <!-- IIIIka Core (precompiled bytecode fasl) -->
+    <script type="text/common-lisp" charset="utf-8">(load "/iiiika.fasc")(load "/character-sets.fasc")(load "/base.fasc")</script>
 
-    <!-- IIIIka UI -->
-    <!-- <script type="text/common-lisp" charset="utf-8" src="lisp/ui.lisp"></script> -->
+    <!-- IIIIka UI / WECL js-layer -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/ui.lisp"></script>
 
-    <!-- Translations -->
-    <!-- todo: load the lang depends on the user's language defaults -->
-    <!-- <script type="text/common-lisp" charset="utf-8" src="local/byname-cn-zh.lisp"></script> -->
-    <!-- <script type="text/common-lisp" charset="utf-8" src="local/translation-cn-zh.lisp"></script> -->
+    <!-- Config / Translations / Bynames (precompiled bytecode fasl) -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/load-web-fasl.lisp"></script>
+
+    <!-- IIIIka UI logic -->
+    <script type="text/common-lisp" charset="utf-8" src="lisp/ui-widgets.lisp"></script>
     <title>IIIIka</title>
   </head>
   <body>
@@ -41,7 +40,7 @@
           <img id="badge-2" class="clickable" src="img/badge/Badge_Fest10xBattle_Join_Lv01.png">
           <img id="badge-3" class="clickable" src="img/badge/Badge_Fest10xBattle_Join_Lv02.png">
         </div>
-        <div id="name" class="clickable">CLICK ME</div>
+        <div id="name" class="clickable">...LOADING...</div>
       </div>
     </div>
     <div id="footer">
@@ -131,6 +130,10 @@
         <button id="alert-button" class="popup-button">OK</button>
       </div>
     </div>
+
+    <!-- Hidden input used for rule import -->
+    <input id="rules-import-input" type="file"
+           accept=".lisp,.txt,text/plain" style="display:none">
 
     <!-- <script type="text/javascript" charset="utf-8" src="js/iiiika-main.js"></script> -->
   </body>
