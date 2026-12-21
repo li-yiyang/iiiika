@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# compile --- Compile IIIIka sources into bytecode .fasc files for WECL.
+#
+# Usage: ./scripts/compile
+#
+# Updates the tracked .fasc files:
+#   lisp/iiiika.fasc
+#   lisp/character-sets.fasc
+#   lisp/base.fasc
+#   lisp/config.fasc
+#   local/translation-cn-zh.fasc
+#   local/byname-cn-zh.fasc
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if ! command -v ecl >/dev/null 2>&1; then
+    echo "error: ECL is required to compile .fasc files" >&2
+    exit 1
+fi
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/iiiika-compile.XXXXXX")"
+trap 'rm -rf "$TMP"' EXIT
+
+export IIIIKA_ROOT="$ROOT"
+export IIIIKA_OUT="$TMP"
+
+cat >"$TMP/compile.lisp" <<'LISP'
+(ext:install-bytecodes-compiler)
+
+(defparameter *root* (ext:getenv "IIIIKA_ROOT"))
+(defparameter *out*  (ext:getenv "IIIIKA_OUT"))
+
+(defun source (relative)
+  (merge-pathnames relative (concatenate 'string *root* "/")))
+
+(defun output (name)
+  (merge-pathnames name (concatenate 'string *out* "/")))
+
+(defun compile-to-fasc (relative name)
+  (format t "Compiling ~A -> ~A~%" relative name)
+  (multiple-value-bind (result warnings-p failure-p)
+      (compile-file (source relative)
+                    :output-file (output name)
+                    :verbose nil
+                    :print nil)
+    (when failure-p
+      (error "Failed to compile ~A" relative))
+    (when (and warnings-p (not (eq warnings-p t)))
+      (warn "Warnings while compiling ~A" relative))
+    result))
+
+;;; IIIIka core
+
+(compile-to-fasc "lisp/iiiika.lisp" "iiiika.fasc")
+(load (output "iiiika.fasc"))
+
+(compile-to-fasc "lisp/character-sets.lisp" "character-sets.fasc")
+(load (output "character-sets.fasc"))
+
+(compile-to-fasc "lisp/base.lisp" "base.fasc")
+
+;;; IIIIka web (config + generated data)
+;;
+;; The browser environment gets the IIIIKA/WEB package from lisp/ui.lisp,
+;; which uses WECL/IMPL.  A stub package is enough for bytecode compilation:
+;; config.lisp only needs the package to exist while its macros are defined
+;; and expanded by the translation/byname files.
+
+(unless (find-package "IIIIKA/WEB")
+  (make-package "IIIIKA/WEB" :use '("CL")))
+
+(compile-to-fasc "lisp/config.lisp" "config.fasc")
+(load (output "config.fasc"))
+
+(compile-to-fasc "local/translation-cn-zh.lisp" "translation-cn-zh.fasc")
+(compile-to-fasc "local/byname-cn-zh.lisp" "byname-cn-zh.fasc")
+
+(format t "All .fasc files compiled successfully.~%")
+LISP
+
+ecl -norc -load "$TMP/compile.lisp" -eval '(quit)'
+
+mv "$TMP/iiiika.fasc"            "$ROOT/lisp/iiiika.fasc"
+mv "$TMP/character-sets.fasc"    "$ROOT/lisp/character-sets.fasc"
+mv "$TMP/base.fasc"              "$ROOT/lisp/base.fasc"
+mv "$TMP/config.fasc"            "$ROOT/lisp/config.fasc"
+mv "$TMP/translation-cn-zh.fasc" "$ROOT/local/translation-cn-zh.fasc"
+mv "$TMP/byname-cn-zh.fasc"      "$ROOT/local/byname-cn-zh.fasc"
+
+echo "Updated .fasc files under $ROOT"

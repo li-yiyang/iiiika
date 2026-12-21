@@ -428,6 +428,11 @@
   ("开" "キキ"))
 
 (defrule*
+  ;; Credits:
+  ;; bilibili user: 温泉叶伊布_玛力露丽
+  ("那" ("月" :双耳旁)))
+
+(defrule*
   ;; rednote post: https://www.xiaohongshu.com/explore/68aed595000000001c03713d
   ;; title: 误入肛肠科，，
   ;; author: 妹妹头大好专
